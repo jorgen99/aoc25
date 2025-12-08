@@ -14,8 +14,8 @@
 
 (comment
   (time (part1 (util/file->lines "dec__DAY___sample.txt"))))
-;(time (part1 (util/file->lines "dec__DAY___input.txt")))
-;(time (part2 (util/file->lines "dec__DAY___sample.txt")))
-;(time (part2 (util/file->lines "dec__DAY___input.txt"))))
+  #_(time (part1 (util/file->lines "dec__DAY___input.txt")))
+  #_(time (part2 (util/file->lines "dec__DAY___sample.txt")))
+  #_(time (part2 (util/file->lines "dec__DAY___input.txt"))))
 
 

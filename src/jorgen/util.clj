@@ -94,10 +94,10 @@
   "
   [[x y] direction]
   (case direction
-    :n  [x (dec y)]
-    :e  [(inc x) y]
-    :s  [x (inc y)]
-    :w  [(dec x) y]
+    :n [x (dec y)]
+    :e [(inc x) y]
+    :s [x (inc y)]
+    :w [(dec x) y]
     :ne [(inc x) (dec y)]
     :se [(inc x) (inc y)]
     :sw [(dec x) (inc y)]
@@ -106,7 +106,7 @@
 
 (defn neighbor-positions [pos grid dirs]
   (->> dirs
-       (map #(take-step  pos %))
+       (map #(take-step pos %))
        (remove (fn [[x _]] (< x 0)))
        (remove (fn [[_ y]] (< y 0)))
        (remove (fn [[x _]] (>= x (count (first grid)))))
@@ -180,3 +180,7 @@
 (defn index-of [col i]
   (first
     (keep-indexed #(when (= %2 i) %1) col)))
+
+
+(defn number-from-number-col [col]
+  (parse-long (apply str col)))
