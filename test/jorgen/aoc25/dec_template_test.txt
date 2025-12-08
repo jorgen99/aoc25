@@ -5,12 +5,16 @@
     [jorgen.aoc25.dec__DAY__ :refer :all]))
 
 
+(def sample (util/file->lines "dec__DAY___sample.txt"))
+(def input (util/file->lines "dec__DAY___input.txt"))
+
+
 (deftest testing-
   (testing "It should "
-    (is (= 1 (part1 (util/file->lines "dec__DAY___sample.txt"))))
-    (is (= 1 (part1 (util/file->lines "dec__DAY___input.txt"))))))
+    (is (= 1 (part1 sample)))
+    (is (= 1 (part1 input)))))
 
 
-  ;(testing "It should "
-  ;  (is (= 1 (part2 (util/file->lines "dec__DAY___sample.txt"))))
-  ;  (is (= 1 (part2 (util/file->lines "dec__DAY___input.txt"))))))
+  #_(testing "It should "
+      (is (= 1 (part2 sample)))
+      (is (= 1 (part2 input)))))

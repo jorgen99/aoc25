@@ -4,7 +4,11 @@
     [jorgen.util :as util]))
 
 
-(let [lines (util/file->lines "dec__DAY___sample.txt")]
+(def sample (util/file->lines "dec__DAY___sample.txt"))
+(def input (util/file->lines "dec__DAY___input.txt"))
+
+
+(let [lines sample]
   lines)
 
 
@@ -13,9 +17,9 @@
 
 
 (comment
-  (time (part1 (util/file->lines "dec__DAY___sample.txt"))))
-  #_(time (part1 (util/file->lines "dec__DAY___input.txt")))
-  #_(time (part2 (util/file->lines "dec__DAY___sample.txt")))
-  #_(time (part2 (util/file->lines "dec__DAY___input.txt"))))
+  (time (part1 sample)))
+  #_(time (part1 input))
+  #_(time (part2 sample))
+  #_(time (part2 input)))
 
 
