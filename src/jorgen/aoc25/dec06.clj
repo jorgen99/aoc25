@@ -4,6 +4,10 @@
     [jorgen.util :as util]))
 
 
+(def sample (util/file->lines "dec06_sample.txt"))
+(def input (util/file->lines "dec06_input.txt"))
+
+
 (defn calculate [problem op]
   (->> problem
        (map util/number-from-number-col)
@@ -55,9 +59,9 @@
 
 
 (comment
-  (time (part1 (util/file->lines "dec06_sample.txt")))
-  (time (part1 (util/file->lines "dec06_input.txt")))
-  (time (part2 (util/file->lines "dec06_sample.txt")))
-  (time (part2 (util/file->lines "dec06_input.txt"))))
+  (time (part1 sample))
+  (time (part1 input))
+  (time (part2 sample))
+  (time (part2 input)))
 
 
