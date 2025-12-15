@@ -17,7 +17,7 @@
 
 
 (comment
-  (time (part1 sample)))
+  (time (part1 sample))
   #_(time (part1 input))
   #_(time (part2 sample))
   #_(time (part2 input)))

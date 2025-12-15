@@ -5,9 +5,6 @@
     [jorgen.aoc25.dec06 :refer :all]))
 
 
-(def sample (util/file->lines "dec06_sample.txt"))
-(def input (util/file->lines "dec06_input.txt"))
-
 (def sample-column-vals [[1] [2 4] [3 5 6]
                          []
                          [3 6 9] [2 4 8] [8]
