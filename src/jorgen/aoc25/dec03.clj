@@ -31,7 +31,7 @@
       (let [window-size (inc (- (count remaining-batteries) batteries-to-pick))
             window (subvec remaining-batteries 0 window-size)
             max-in-window (apply max window)
-            i (util/index-of remaining-batteries max-in-window)]
+            i (util/index-of max-in-window remaining-batteries)]
         (recur (subvec remaining-batteries (inc i))
                (dec batteries-to-pick)
                (conj acc max-in-window))))))

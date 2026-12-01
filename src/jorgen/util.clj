@@ -18,15 +18,34 @@
   (Character/digit c 10))
 
 
-(defn find-first [f col]
+(defn find-first
+  "The first element where the predicate is true"
+  [f col]
   (first (filter f col)))
 
 
+#_(defn find-first
+    "Index of the first element where the predicate is true"
+    [f col]
+    (reduce
+      (fn [_ x]
+        (when (f x) (reduced x)))
+      nil
+      col))
+
+(defn find-first-index
+  "Index of the first element where the predicate is true"
+  [f col]
+  (reduce-kv
+    (fn [_ idx x]
+      (when (f x) (reduced idx)))
+    nil
+    col))
+
+
 (defn digit? [c]
-  (->> c
-       char->int
-       neg-int?
-       not))
+  (nat-int? (char->int c)))
+
 
 
 (defn first-digit [col]
@@ -38,8 +57,7 @@
 
 
 (defn parse-number-str [line]
-  (->> line
-       (re-seq #"-?\d+")))
+  (re-seq #"-?\d+" line))
 
 
 (defn parse-longs [line]
@@ -81,6 +99,27 @@
 
 (defn set-value-in-grid [grid pos value]
   (assoc-in grid (reverse pos) value))
+
+
+(defn update-value-in-grid [grid pos update-fn]
+  (update-in grid (reverse pos) update-fn))
+
+
+(defn inc-value-in-grid
+  "If initial value on pos is not a number set it to 1,
+   otherwise increment it
+       ....
+       .1..
+       ....
+
+   (inc-value-in-grid grid [3 0])
+    =>
+       ...1
+       .1..
+       ....
+   "
+  [grid pos]
+  (update-in grid (reverse pos) #(if (number? %) (inc %) 1)))
 
 
 (defn take-step
@@ -141,6 +180,41 @@
   (apply mapv vector grid))
 
 
+
+
+(defn print-grid
+  "Prints a grid of characters. If :idxs is supplied as
+   the first arg, then it will print line and column
+   indexes around the grid
+
+   (print-grid :idxs grid)
+   =>
+        012345
+     0  ......
+     1  ..##..
+     2  ..##..
+     3  ......
+   "
+  ([grid]
+   (print-grid nil grid))
+  ([idxs? grid]
+   (let [height (count grid)
+         hw (count (str height))
+         width (count (first grid))
+         tens (int (/ width 10))
+         singles (mod width 10)
+         top (str/join (conj (vec (repeat tens (str/join (range 10))))
+                             (str/join (range singles))))]
+     (if (= :idxs idxs?)
+       (printf (str "%" hw "s  %s\n") (str/join (repeat hw " ")) top)
+       nil)
+     (doseq [i (range height)]
+       (let [line (str/join (grid i))]
+         (if (= :idxs idxs?)
+           (printf (str "%" hw "s  %s\n") i line)
+           (prn line)))))))
+
+
 (defn parse-blocks [lines]
   (loop [blocks []
          remaining lines]
@@ -177,7 +251,7 @@
     [(subs s 0 mid) (subs s mid)]))
 
 
-(defn index-of [col i]
+(defn index-of [i col]
   (first
     (keep-indexed #(when (= %2 i) %1) col)))
 

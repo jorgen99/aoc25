@@ -14,5 +14,7 @@
       (is (= [3 2] (take-step current-pos :ne)))
       (is (= [3 4] (take-step current-pos :se)))
       (is (= [1 4] (take-step current-pos :sw)))
-      (is (= [1 2] (take-step current-pos :nw))))))
+      (is (= [1 2] (take-step current-pos :nw)))))
 
+  (testing "digit?"
+    (is (= true (digit? \2)))))
